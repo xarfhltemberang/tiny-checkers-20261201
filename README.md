@@ -5,7 +5,7 @@
 # Tiny Checkers — a 4 KB checkers engine
 
 A complete English draughts (checkers) engine in a single `main.py` of
-4,064 bytes, written for the
+4,068 bytes, written for the
 [tiny-checkers-01-run-20261201](https://make.fun/c/tiny-checkers-01-run-20261201)
 bounty on make.fun. Standard library only, Python 3.13. It talks to the
 competition env at `MAKEFUN_ENV_URL`, plays OpenSpiel checkers rules
@@ -15,12 +15,14 @@ inside the 10-second limit.
 
 ## How it plays
 
-- **Search:** alpha-beta with iterative deepening to a fixed node
-  budget (18,000 nodes/move, never the clock, so replays are
-  deterministic), principal-variation search, late-move reduction,
-  capture-only quiescence, and a transposition table with
-  exact/lower/upper flags plus two killer moves per ply.
-- **Evaluation:** material (man 100, king 300), piece-square tables
+- **Search:** alpha-beta with iterative deepening under a fixed node
+  cap (30,000 nodes/move, never the clock, so replays are
+  deterministic; a new depth starts only while under 10,000 nodes so
+  no time is wasted on a depth that cannot finish), principal-
+  variation search, late-move reduction, capture-only quiescence, and
+  a transposition table with exact/lower/upper flags plus two killer
+  moves per ply.
+- **Evaluation:** material (man 100, king 130), piece-square tables
   for advancement and king centralisation, back-rank and centre
   bonuses, mobility, and a king bonus in endgames with few pieces.
 - **Board:** 32 dark squares in one flat array, with precomputed
@@ -30,15 +32,14 @@ inside the 10-second limit.
 
 ## Practice results (kit harness, official scorer)
 
-- Local trial-0, development engine: **Elo 1,148** (7 won, 12 drawn,
-  5 lost over 24 games; median search depth 9).
-- Local trial-1, same engine: **Elo 1,148** (5 won, 16 drawn, 3 lost).
-- The submitted `main.py` is the same engine, minified to 4,064
-  bytes; equivalence was checked move-for-move against the
-  development version (identical move generation, evaluation, and
-  search values on test positions), and it re-ran trial-0 at
-  **Elo 1,085** (3 won, 17 drawn, 4 lost) — within the ±50–100 Elo
-  run-to-run variance of the practice board's randomised house seeds.
+- First version (king 300, 18,000-node budget): practice Elo
+  1,085–1,246 across local trials.
+- This version (king 130, node-cap policy above) beat the first
+  version 7–2 with 15 draws in a 24-game paired-opening match, and
+  scored practice **Elo 1,265 / 1,184 / 1,337** on local trials
+  2/3/4, using 188–216 s of the 360 s thinking clock per trial
+  (slowest move 0.61 s of the 10 s limit). Practice Elo varies
+  ±50–100 run to run with the house's randomised seeds.
 
 ## Run it
 

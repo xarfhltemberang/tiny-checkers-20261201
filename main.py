@@ -17,9 +17,9 @@ def E(b,s):
   if not p:continue
   n+=1;r=i>>2;f=((i&3)<<1)|(r&1);c=p<=2
   if p==1:t+=100+A[r]+6*(r==0)+(-3+5*(2<=f<=5))
-  elif p==2:kb+=1;t+=300+C[r]
+  elif p==2:kb+=1;t+=130+C[r]
   elif p==3:t-=100+A[7-r]+6*(r==7)+(-3+5*(2<=f<=5))
-  else:kw+=1;t-=300+C[7-r]
+  else:kw+=1;t-=130+C[7-r]
   for d in P[p]:
    q=R[i][d][0]
    if q>=0 and not b[q]:
@@ -61,7 +61,7 @@ def D(b,m):
 def U(b,m,r):
  p,k,z=r;b[z]=0;b[m[0][0]]=p
  for x,q in k:b[x]=q
-B=18000;I=10**9;n=0;T={};K=[[0,0] for _ in range(64)]
+B=30000;I=10**9;n=0;T={};K=[[0,0] for _ in range(64)]
 class O(Exception):pass
 def S(b,s,d,a,e,y):
  global n;n+=1
@@ -132,7 +132,7 @@ def V(b,s):
  m=G(b,s)
  if len(m)==1:return M(m[0])
  n=0;o=1-s;z=m[0];d=1
- while n<B and d<=16:
+ while n<10000 and d<=16:
   a,e=-I,I;w=z;u=-I
   try:
    for j,x in enumerate(W(b,s,m,z,0)):
